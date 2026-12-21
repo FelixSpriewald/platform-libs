@@ -25,3 +25,5 @@ jobs:
       # Liest alle Changesets (kaputtes Frontmatter = Fehler) und verlangt einen Changeset,
       # wenn ein Paket geändert wurde. Bewusst kein Release: pnpm changeset --empty
       - run: pnpm changeset status --since=origin/main
+        # Auf dem Version-PR werden die Changesets verbraucht; dort nur Lint (#32).
+        if: github.head_ref != 'changeset-release/main'
