@@ -1,5 +1,11 @@
 # @felixspriewald/tsconfig
 
+## 0.2.0
+
+### Minor Changes
+
+- a48542b: Neu: `node.json` (Backend mit Node-Type-Stripping) und `react.json` (Browser-Code mit Vite).
+
 ## 0.1.1
 
 ### Patch Changes
