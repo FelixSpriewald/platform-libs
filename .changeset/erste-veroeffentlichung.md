@@ -1,4 +1,5 @@
 ---
+
 "@felixspriewald/tsconfig": minor
 "@felixspriewald/biome-config": minor
 ---
