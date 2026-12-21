@@ -1,0 +1,14 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"display": "@felixspriewald/tsconfig – react (Vite)",
+	"extends": "./base.json",
+	"compilerOptions": {
+		"lib": ["es2024", "dom"],
+		"module": "preserve",
+		"moduleResolution": "bundler",
+		"jsx": "react-jsx",
+		"types": ["vite/client"],
+		"allowImportingTsExtensions": true,
+		"noEmit": true
+	}
+}
