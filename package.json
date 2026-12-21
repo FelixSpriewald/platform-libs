@@ -7,7 +7,8 @@
 		"changeset": "changeset",
 		"lint": "biome check .",
 		"version-packages": "changeset version && biome format --write .",
-		"release": "changeset publish"
+		"release": "changeset publish",
+		"verify": "biome check . && changeset status --since=origin/main"
 	},
 	"engines": {
 		"node": ">=26"
