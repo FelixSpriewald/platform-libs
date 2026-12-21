@@ -6,18 +6,12 @@
 
 `base.json` enthält nur Strenge und Sprachstand. `module`, `outDir`, `jsx` usw. setzt das Projekt.
 
-## Node-Projekte
-
-`base.json` bringt keine Laufzeit-Typen mit (`lib` ist nur `es2024`). Ohne sie meldet `tsc`
-z. B. `Cannot find name 'console'`. In Node-Projekten deshalb:
-
-```sh
-pnpm add -D @types/node
-```
+| Datei        | Für                                                     | Braucht im Projekt               |
+| ------------ | ------------------------------------------------------- | -------------------------------- |
+| `base.json`  | Strenge und Sprachstand, sonst nichts                   | –                                |
+| `node.json`  | Backend, von Node 26 direkt ausgeführt (Type Stripping) | `@types/node`; Importe mit `.ts` |
+| `react.json` | Browser-Code, von Vite gebaut                           | `vite` (für `vite/client`)       |
 
 ```json
-{
-	"extends": "@felixspriewald/tsconfig/base.json",
-	"compilerOptions": { "module": "nodenext", "types": ["node"] }
-}
+{ "extends": "@felixspriewald/tsconfig/node.json", "include": ["src/server"] }
 ```

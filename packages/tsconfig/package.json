@@ -9,10 +9,14 @@
 		"directory": "packages/tsconfig"
 	},
 	"files": [
-		"base.json"
+		"base.json",
+		"node.json",
+		"react.json"
 	],
 	"exports": {
-		"./base.json": "./base.json"
+		"./base.json": "./base.json",
+		"./node.json": "./node.json",
+		"./react.json": "./react.json"
 	},
 	"publishConfig": {
 		"registry": "https://npm.pkg.github.com"
