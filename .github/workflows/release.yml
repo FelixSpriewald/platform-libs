@@ -1,0 +1,32 @@
+# Changesets-Release (#8): Nach jedem Push auf main entweder den PR "Version Packages"
+# öffnen/aktualisieren (es gibt offene Changesets) oder veröffentlichen (Version-PR wurde gemergt).
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: write # Versions-Commit und Git-Tags
+  pull-requests: write # Version-PR anlegen
+  packages: write # nach GitHub Packages veröffentlichen
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6 # liest devEngines.packageManager
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - uses: changesets/action@v2
+        with:
+          publish-script: pnpm release
+          push-git-tags: true
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }} # wird in .npmrc eingesetzt

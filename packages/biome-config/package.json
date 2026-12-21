@@ -1,0 +1,24 @@
+{
+	"name": "@felixspriewald/biome-config",
+	"version": "0.0.0",
+	"description": "Gemeinsame Biome-Konfiguration (Lint + Format) der Plattform",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/FelixSpriewald/platform-libs.git",
+		"directory": "packages/biome-config"
+	},
+	"files": [
+		"biome.json"
+	],
+	"exports": {
+		"./biome": "./biome.json",
+		"./biome.json": "./biome.json"
+	},
+	"peerDependencies": {
+		"@biomejs/biome": "^2.0.0"
+	},
+	"publishConfig": {
+		"registry": "https://npm.pkg.github.com"
+	}
+}

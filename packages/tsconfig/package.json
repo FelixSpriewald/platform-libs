@@ -1,0 +1,20 @@
+{
+	"name": "@felixspriewald/tsconfig",
+	"version": "0.0.0",
+	"description": "Gemeinsame TypeScript-Konfiguration (strict) der Plattform",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/FelixSpriewald/platform-libs.git",
+		"directory": "packages/tsconfig"
+	},
+	"files": [
+		"base.json"
+	],
+	"exports": {
+		"./base.json": "./base.json"
+	},
+	"publishConfig": {
+		"registry": "https://npm.pkg.github.com"
+	}
+}

@@ -1,0 +1,26 @@
+{
+	"name": "platform-libs",
+	"private": true,
+	"description": "Gemeinsame Pakete @felixspriewald/* der Plattform (ADR-0004, ADR-0023)",
+	"type": "module",
+	"scripts": {
+		"changeset": "changeset",
+		"lint": "biome check .",
+		"release": "changeset publish"
+	},
+	"engines": {
+		"node": ">=26"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.25.1",
+			"onFail": "download"
+		}
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.11",
+		"@changesets/cli": "^3.2.0",
+		"@felixspriewald/biome-config": "workspace:*"
+	}
+}
