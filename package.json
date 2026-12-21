@@ -6,6 +6,7 @@
 	"scripts": {
 		"changeset": "changeset",
 		"lint": "biome check .",
+		"version-packages": "changeset version && biome format --write .",
 		"release": "changeset publish"
 	},
 	"engines": {

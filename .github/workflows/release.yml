@@ -22,11 +22,14 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
+          registry-url: https://npm.pkg.github.com # schreibt eine .npmrc außerhalb des Repos
+          scope: "@felixspriewald" # mit Token-Zeile aus NODE_AUTH_TOKEN
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - uses: changesets/action@v2
         with:
+          version-script: pnpm version-packages # Changesets-Formatierung umgangen (pnpm exec @biomejs/biome)
           publish-script: pnpm release
           push-git-tags: true
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }} # wird in .npmrc eingesetzt
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }} # von der .npmrc aus setup-node gelesen

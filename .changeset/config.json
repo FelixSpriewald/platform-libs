@@ -4,6 +4,9 @@
 	"access": "public",
 	"changelog": "@changesets/cli/changelog",
 	"commit": false,
-	"format": "biome",
-	"privatePackages": { "version": false, "tag": false }
+	"format": false,
+	"privatePackages": {
+		"version": false,
+		"tag": false
+	}
 }
