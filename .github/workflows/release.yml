@@ -9,14 +9,20 @@ on:
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
 permissions:
-  contents: write # Versions-Commit und Git-Tags
-  pull-requests: write # Version-PR anlegen
+  contents: read # Schreiben (Version-PR, Commits, Tags) macht die Release-App (#32)
   packages: write # nach GitHub Packages veröffentlichen
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      # Token der GitHub App (gilt 1 Stunde). Anders als GITHUB_TOKEN lösen ihre Aktionen
+      # Workflows aus: Der Version-PR bekommt einen Check und kann sich selbst mergen.
+      - uses: actions/create-github-app-token@v3
+        id: app
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6 # liest devEngines.packageManager
       - uses: actions/setup-node@v7
@@ -27,9 +33,16 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - uses: changesets/action@v2
+        id: changesets
         with:
+          github-token: ${{ steps.app.outputs.token }}
           version-script: pnpm version-packages # Changesets-Formatierung umgangen (pnpm exec @biomejs/biome)
           publish-script: pnpm release
           push-git-tags: true
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }} # von der .npmrc aus setup-node gelesen
+      # Version-PR mergt sich selbst, sobald der Pflicht-Check grün ist.
+      - if: steps.changesets.outputs.pr-number != ''
+        run: gh pr merge "${{ steps.changesets.outputs.pr-number }}" --auto --squash --repo "${{ github.repository }}"
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
