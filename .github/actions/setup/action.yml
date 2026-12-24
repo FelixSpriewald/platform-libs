@@ -1,0 +1,30 @@
+# Gemeinsames Setup für alle Repos der Plattform (#13): pnpm, Node, Registry, Install.
+# Aufruf aus anderen Repos per Commit-SHA (Renovate aktualisiert ihn):
+#   - uses: FelixSpriewald/platform-libs/.github/actions/setup@<sha> # main
+# Voraussetzung: vorher actions/checkout.
+name: Setup pnpm + Node
+description: pnpm (aus devEngines), Node (aus .nvmrc), GitHub Packages für @felixspriewald, pnpm install
+
+inputs:
+  token:
+    description: Token für npm.pkg.github.com (Lesen reicht zum Installieren, Schreiben zum Veröffentlichen)
+    default: ${{ github.token }}
+  install:
+    description: pnpm install --frozen-lockfile ausführen
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v6 # liest devEngines.packageManager aus package.json
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+        cache: pnpm # Paket-Store zwischen Läufen wiederverwenden
+        registry-url: https://npm.pkg.github.com # schreibt eine .npmrc außerhalb des Repos
+        scope: "@felixspriewald" # ... mit Token-Zeile aus NODE_AUTH_TOKEN
+    - if: inputs.install == 'true'
+      shell: bash
+      run: pnpm install --frozen-lockfile
+      env:
+        NODE_AUTH_TOKEN: ${{ inputs.token }}

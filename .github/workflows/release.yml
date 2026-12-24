@@ -24,13 +24,7 @@ jobs:
           client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6 # liest devEngines.packageManager
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          registry-url: https://npm.pkg.github.com # schreibt eine .npmrc außerhalb des Repos
-          scope: "@felixspriewald" # mit Token-Zeile aus NODE_AUTH_TOKEN
-      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup # gemeinsames Setup (#13), legt auch die .npmrc fürs Veröffentlichen an
       - run: pnpm lint
       - uses: changesets/action@v2
         id: changesets
